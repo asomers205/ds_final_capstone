@@ -1,0 +1,12 @@
+# ESPN raw JSON is large (about 0.5 MB per game) and the notebook rebuilds it from the source.
+# raw/torvik/ IS committed: a past day's ratings snapshot cannot be downloaded again.
+raw/espn/
+*.tmp
+
+.ipynb_checkpoints/
+__pycache__/
+
+# operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
