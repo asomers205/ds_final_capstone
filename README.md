@@ -2,7 +2,7 @@
 
 DS2002 Fall 2026 capstone: **ACC Reality Check**. Which ACC men's basketball teams are as good as their records, and which built their records on easy opponents?
 
-**Team members:** TODO
+**Team members:** Andrew, Ayan, Holden, Parker
 
 ## Sources
 
