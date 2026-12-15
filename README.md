@@ -84,6 +84,22 @@ How the tables join:
 - `possessions` is each team's own estimate, `FGA - OREB + TO + 0.475 * FTA`. For one number per game, average the two teams' rows. It covers the whole game including overtime; for a pace comparable with Torvik's `adjt`, multiply by `40.0 / (40 + 5 * (periods - 2))`. Points per 100 possessions need no scaling.
 - `periods` is 2 for a regulation game and one more for each overtime.
 
+## The API
+
+**Live address:** https://usa7bn.pythonanywhere.com (interactive docs at https://usa7bn.pythonanywhere.com/docs)
+
+The API is a FastAPI app in `api/main.py`, with its packages listed in `api/requirements.txt`, hosted on a free PythonAnywhere account. It answers every request from the `acc.db` uploaded next to `main.py`, so it never contacts Torvik or ESPN, and every value from a request reaches SQL only through `?` placeholders. When the notebook produces a newer `acc.db`, upload it to PythonAnywhere again and reload the site.
+
+| Route | What it returns | Errors |
+|---|---|---|
+| `/teams` | All 18 ACC teams with record, efficiency margin, average opponent Barthag, unrated opponents, and our label | none |
+| `/teams/{team}` | One team's summary and its last five games, with opponent and margin. Accepts the ESPN name, the Torvik name, or the ESPN id, ignoring case | 404 for an unknown team |
+| `/games?date=YYYY-MM-DD` | Every game on that Eastern date, with both teams and both scores | 400 for a date in another format |
+| `/matchup?a=...&b=...` | Both teams' ratings from the newest snapshot, the favorite (higher Barthag), and the gap between their efficiency margins | 404 for an unknown or unrated team, 400 if `a` and `b` are the same team |
+| `/leaders?stat=...` | ACC players ranked per game by `points`, `rebounds`, `assists`, `steals`, or `blocks` (optional `limit`, default 10, and `min_games`, default 5) | 400 for any other stat |
+
+To run it locally from the repository: `pip install -r api/requirements.txt`, then `uvicorn main:app --app-dir api` and open http://127.0.0.1:8000/docs. Run locally, it reads the `acc.db` at the repository root.
+
 ## Status
 
 - [x] Sections 0 and 1 of the notebook: setup and extract
@@ -91,7 +107,8 @@ How the tables join:
 - [x] Section 3: load into `acc.db`, with the rerun test
 - [x] Section 5: decision log (filled in by the transform steps as they run)
 - [ ] Section 4: the six questions and charts 1 to 3
-- [ ] `api/` and the PythonAnywhere deploy, chart 4. The API must answer from `acc.db` alone: a free PythonAnywhere account can only reach an approved list of sites, and ESPN is not on it, so the data is pulled here and the database file is uploaded.
+- [x] `api/` and the PythonAnywhere deploy, live at https://usa7bn.pythonanywhere.com. The API answers from `acc.db` alone: a free PythonAnywhere account can only reach an approved list of sites, and ESPN is not on it, so the data is pulled here and the database file is uploaded.
+- [ ] Chart 4, drawn from the API's JSON
 - [ ] Reflection, presentation video
 
-The live API address and routes, the reflection, and the video link will be added here as each part is finished.
+The reflection and the video link will be added here as each part is finished.
