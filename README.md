@@ -8,9 +8,9 @@ DS2002 Fall 2026 capstone: **ACC Reality Check**. Which ACC men's basketball tea
 
 | Source | Address | Pulled |
 |---|---|---|
-| Bart Torvik team ratings (CSV) | https://barttorvik.com/2027_team_results.csv | One snapshot per day the pipeline runs. Seven snapshots: 2026-11-30 (downloaded 7:28 pm ET), 2026-12-01 (9:12 am ET), 2026-12-02 (2:46 pm ET), 2026-12-11, 2026-12-13 (6:20 pm ET), 2026-12-15, and 2026-12-16. The final results use the 2026-12-16 snapshot. |
-| ESPN scoreboard (JSON) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=2&dates=YYYYMMDD&limit=200 | Every date from 2026-11-01 through 2026-12-15 (45 dates), downloaded on 2026-12-16 for the final run |
-| ESPN game summary (JSON) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=GAME_ID | One per finished game: 210 games through 2026-12-15, downloaded on 2026-12-16 for the final run |
+| Bart Torvik team ratings (CSV) | https://barttorvik.com/2027_team_results.csv | One snapshot per day the pipeline runs. Eight snapshots: 2026-11-30 (downloaded 7:28 pm ET), 2026-12-01 (9:12 am ET), 2026-12-02 (2:46 pm ET), 2026-12-11, 2026-12-13 (6:20 pm ET), 2026-12-15, 2026-12-16, and 2026-12-17. The final results use the 2026-12-17 snapshot. |
+| ESPN scoreboard (JSON) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=2&dates=YYYYMMDD&limit=200 | Every date from 2026-11-01 through 2026-12-16 (46 dates), used in the final run on 2026-12-17 |
+| ESPN game summary (JSON) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=GAME_ID | One per finished game: 214 games through 2026-12-16, used in the final run on 2026-12-17 |
 
 ## How to run the notebook
 
@@ -50,7 +50,7 @@ If a game is missing from a past date, delete that date's `raw/espn/scoreboard/s
 
 ## The name crosswalk
 
-ESPN and Torvik spell schools differently, so every join goes through the crosswalk in section 2, keyed by ESPN team id. In the final data it covers 168 teams: 135 spelled the same in both sources, 23 matched automatically (`State` and `St.` treated alike, punctuation removed), 9 fixed by hand, and 1 with no Torvik rating.
+ESPN and Torvik spell schools differently, so every join goes through the crosswalk in section 2, keyed by ESPN team id. In the final data it covers 170 teams: 137 spelled the same in both sources, 23 matched automatically (`State` and `St.` treated alike, punctuation removed), 9 fixed by hand, and 1 with no Torvik rating.
 
 | ESPN id | ESPN name | Torvik name |
 |---|---|---|
@@ -64,7 +64,7 @@ ESPN and Torvik spell schools differently, so every join goes through the crossw
 | 2545 | SE Louisiana | Southeastern Louisiana |
 | 112358 | Long Island University | LIU |
 
-Adams State (ESPN id 2001) is a Division II school with no Torvik row, so it stays unmatched. Long Island University was at first listed as an unrated Division II school by mistake; it is a Division I team that Torvik lists as `LIU`, so it is now matched by hand and its game against Notre Dame counts as a rated opponent. When a new opponent fails to match, the crosswalk cell stops with an error that names it; add it to `MANUAL_FIXES` or `NO_TORVIK_ROW` in that cell.
+Adams State (ESPN id 2001) is a Division II school with no Torvik row, so it stays unmatched. Long Island University was at first listed as an unrated Division II school by mistake; it is a Division I team that Torvik lists as `LIU`, so it is now matched by hand and its games against Notre Dame and Louisville count as rated opponents. When a new opponent fails to match, the crosswalk cell stops with an error that names it; add it to `MANUAL_FIXES` or `NO_TORVIK_ROW` in that cell.
 
 ## The database
 
@@ -108,9 +108,10 @@ To run it locally from the repository: `pip install -r api/requirements.txt`, th
 - [x] Section 2: transform (ratings, name crosswalk, games with Eastern dates, team_games, player_games)
 - [x] Section 3: load into `acc.db`, with the rerun test
 - [x] Section 5: decision log (filled in by the transform steps as they run)
-- [x] Section 4: the six questions and charts 1 to 3, answered with the final data (Torvik snapshot of 2026-12-16, games through 2026-12-15)
+- [x] Section 4: the six questions and charts 1 to 3, answered with the final data (Torvik snapshot of 2026-12-17, games through 2026-12-16)
 - [x] `api/` and the PythonAnywhere deploy, live at https://usa7bn.pythonanywhere.com. The API answers from `acc.db` alone: a free PythonAnywhere account can only reach an approved list of sites, and ESPN is not on it, so the data is pulled here and the database file is uploaded.
 - [x] Chart 4, drawn from the API's JSON (`/leaders?stat=assists`)
-- [ ] Reflection, presentation video
+- [ ] Reflection: questions 1 to 4 are answered; question 5 (teamwork) is still to write
+- [ ] Presentation video
 
 The reflection answers go in section 7 at the end of the notebook. The video link will be added here when it is recorded.
