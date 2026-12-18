@@ -111,7 +111,7 @@ To run it locally from the repository: `pip install -r api/requirements.txt`, th
 - [x] Section 4: the six questions and charts 1 to 3, answered with the final data (Torvik snapshot of 2026-12-17, games through 2026-12-16)
 - [x] `api/` and the PythonAnywhere deploy, live at https://usa7bn.pythonanywhere.com. The API answers from `acc.db` alone: a free PythonAnywhere account can only reach an approved list of sites, and ESPN is not on it, so the data is pulled here and the database file is uploaded.
 - [x] Chart 4, drawn from the API's JSON (`/leaders?stat=assists`)
-- [ ] Reflection: questions 1 to 4 are answered; question 5 (teamwork) is still to write
-- [ ] Presentation video
+- [x] Reflection: all five questions, in section 7 of the notebook
+- [x] Presentation video: https://youtu.be/72qhMORyxKM (also in `video/ACC_Reality_Check_presentation.mp4`; slides in `slides/`)
 
-The reflection answers go in section 7 at the end of the notebook. The video link will be added here when it is recorded.
+The reflection answers are in section 7 at the end of the notebook. The presentation video is at https://youtu.be/72qhMORyxKM.
